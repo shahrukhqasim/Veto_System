@@ -738,3 +738,9 @@ backgrounds; Pythia version vs the muon-flux measurement; optional J/psi-enhance
 - Regression check bin/check_charge_convention.py (helper, seed rows vs the source pool by pool_index, stores by the side
   each charge leaves on): Nov-4 seed_0 239 470 rows 0 mismatches; Nov-4, c, gamma stores OK. Convention now also in the
   metadata of new seed files and stores (pdg_convention).
+
+## 2026-12-07 CSCS purge
+- The raw Nov-4 production on CSCS scratch was purged (354 GB -> 15 GB): only charmc_had / beautyc_had remain (also on the farm,
+  /disk/lhcb_data/sqasim/nov4_raw). The Nov-4 pool (145 GB), shell seeds, stores and neutrino production are on the farm and
+  unaffected. User: not a big deal, the production can be rerun if needed (~100 Eiger node-hours). docs/DATASETS.md updated.
+- Our farm proxy (port 2226) had to be restarted.

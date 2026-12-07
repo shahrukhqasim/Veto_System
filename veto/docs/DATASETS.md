@@ -62,9 +62,11 @@ Made on CSCS Eiger, 4 Nov 2026 (~102 node-hours), `tailtransport` in "complete" 
 - Columns: px py pz x y z, pdg (PDG id: 13 = mu-), weight (per spill), pool_index (row id in the whole pool), component
   (0 min. bias, 1 onia, 2 charm, 3 beauty), gen (process code), parent (parent PDG), p_prod, ch (decay channel).
 - `pool.json`: protons per component, flux per spill, rows and scale per chunk. `farm.md5` / `eiger.md5`: checksums.
-- Raw production (354 GB, generator files, logs, windows, commands): only on CSCS
-  `/capstor/scratch/cscs/sqasim/target-production-complete-november-4-2026` (**scratch purge ~4 Dec 2026**); 15 GB copied to
-  `/disk/lhcb_data/sqasim/nov4_raw`.
+- Raw production (354 GB: per-slice tail files, logs, weight-window tables, command files, histograms): **purged by CSCS
+  (checked 2026-12-07)**. Only the charm / beauty hadron files survive (`charmc_had_*`, `beautyc_had_*`, 3400 files, 15 GB), in
+  `/disk/lhcb_data/sqasim/nov4_raw/tail` (and still on CSCS). The pool above holds every muon row; what is gone is only needed to
+  rebuild the pool differently. To regenerate: the settings in this section and docs/STATUS.md (4 Nov, job script
+  `eiger_tpc.sbatch`), ~100 Eiger node-hours.
 
 ## 2. Muons through the shield and the cavern (cuda-muons transport)
 
